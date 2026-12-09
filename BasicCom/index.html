@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floaty Notes — Minimalist Sticky Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle Antigravity Interactive Dot Field -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimalist Top Header -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">Floaty Notes</span>
+      <span class="note-count" id="note-count">0 โน้ต</span>
+    </div>
+    <div class="top-actions">
+      <button
+        id="toggle-float-btn"
+        class="pill-btn subtle"
+        type="button"
+        title="เปิด/ปิดเอฟเฟกต์ลอยตัว"
+        aria-pressed="true"
+      >
+        <span class="status-indicator"></span>
+        <span>Antigravity</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Sticky Note Board -->
+  <main id="board" class="board" aria-label="กระดานแปะโพสต์อิท">
+    <div class="empty-hint" id="empty-hint">
+      <p>ดับเบิลคลิกที่ว่าง หรือกดปุ่ม <strong>+ แปะโน้ตใหม่</strong> ด้านล่าง</p>
+    </div>
+  </main>
+
+  <!-- Floating Minimalist Dock -->
+  <div class="dock-wrapper">
+    <div class="floating-dock" role="toolbar" aria-label="เครื่องมือสร้างโน้ต">
+      <div class="color-picker" role="radiogroup" aria-label="เลือกสีโน้ต">
+        <button class="color-dot active" data-color="white" style="--dot-color: #ffffff;" title="ขาวบริสุทธิ์" aria-label="สีขาว" aria-checked="true" role="radio"></button>
+        <button class="color-dot" data-color="sky" style="--dot-color: #e0f2fe;" title="ฟ้าอ่อน" aria-label="สีฟ้าอ่อน" aria-checked="false" role="radio"></button>
+        <button class="color-dot" data-color="mint" style="--dot-color: #dcfce7;" title="เขียวมิ้นท์" aria-label="สีเขียวมิ้นท์" aria-checked="false" role="radio"></button>
+        <button class="color-dot" data-color="lemon" style="--dot-color: #fef9c3;" title="เหลืองพาสเทล" aria-label="สีเหลืองพาสเทล" aria-checked="false" role="radio"></button>
+        <button class="color-dot" data-color="rose" style="--dot-color: #ffe4e6;" title="ชมพูอ่อน" aria-label="สีชมพูอ่อน" aria-checked="false" role="radio"></button>
+        <button class="color-dot" data-color="lavender" style="--dot-color: #f3e8ff;" title="ม่วงลาเวนเดอร์" aria-label="สีม่วงลาเวนเดอร์" aria-checked="false" role="radio"></button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <button id="add-note-btn" class="primary-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>แปะโน้ตใหม่</span>
+      </button>
+
+      <button id="clear-all-btn" class="icon-btn" type="button" title="ล้างกระดานทั้งหมด" aria-label="ล้างกระดานทั้งหมด">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5H13.5M6 4.5V3C6 2.44772 6.44772 2 7 2H9C9.55228 2 10 2.44772 10 3V4.5M12 4.5V13C12 13.5523 11.5523 14 11 14H5C4.44772 14 4 13.5523 4 13V4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
